@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(python test:*)",
+      "Bash(python3:*)",
+      "Bash(where python)",
+      "Bash(\"C:\\Users\\arthu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" test_structure.py)",
+      "Bash(rmdir:*)",
+      "Bash(rm:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": []
+  }
+}
