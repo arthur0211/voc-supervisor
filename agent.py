@@ -32,6 +32,8 @@ from config import MODEL, TEMPERATURE, validate_config
 from tools import (
     call_planner_clarifier,
     validate_plan, 
+    analyze_plan_requirements,
+    execute_conditional_workflow,
     call_quali_analysis,
     call_quanti_agent,
     call_reporter_agent,
@@ -126,7 +128,11 @@ root_agent = Agent(
         call_planner_clarifier,
         validate_plan,
         
-        # Step 3: Análises Paralelas  
+        # Step 3: Análise Inteligente de Requisitos e Execução Condicional
+        analyze_plan_requirements,
+        execute_conditional_workflow,
+        
+        # Análises Individuais (para casos específicos)
         call_quali_analysis,
         call_quanti_agent,
         

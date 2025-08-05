@@ -193,27 +193,53 @@ def _check_plan_completeness(plan: Dict[str, Any], user_query: str) -> tuple[flo
     issues = []
     score = 1.0
     
-    # Verificar se há steps definidos
+    # Verificar se há steps definidos (pode ser vazio para planning-only)
     steps = plan.get("steps", [])
-    if not steps:
-        issues.append("Plano não contém passos definidos")
+    query_lower = user_query.lower()
+    
+    # Detectar tipo de query
+    is_planning_query = any(term in query_lower for term in [
+        "como fazer", "como faríamos", "como analisar", "estratégia", "abordagem",
+        "metodologia", "processo", "passos", "planejamento"
+    ])
+    
+    # Se é query de planejamento, steps vazios são aceitáveis
+    if is_planning_query and not steps:
+        logger.debug("Planning query detectada - steps vazios são válidos")
+        return 1.0, issues
+    
+    if not steps and not is_planning_query:
+        issues.append("Plano não contém passos definidos para query de análise")
         return 0.0, issues
     
     # Detectar se query menciona análises específicas
-    query_lower = user_query.lower()
-    needs_quali = any(term in query_lower for term in ["qualitativ", "comentário", "feedback", "sentiment", "opinião"])
-    needs_quanti = any(term in query_lower for term in ["quantitativ", "métrica", "kpi", "número", "estatística", "sql"])
+    needs_quali = any(term in query_lower for term in [
+        "qualitativ", "comentário", "feedback", "sentiment", "opinião", 
+        "satisfação", "experiência", "percepção", "tema", "tópico"
+    ])
+    needs_quanti = any(term in query_lower for term in [
+        "quantitativ", "métrica", "kpi", "número", "estatística", "sql",
+        "quantos", "quanto", "total", "soma", "média", "casos", "volume"
+    ])
     
     # Verificar se plano atende às necessidades identificadas
     has_quali = any(step.get("type") == "qualitative" for step in steps)
     has_quanti = any(step.get("type") == "quantitative" for step in steps)
     
-    if needs_quali and not has_quali:
-        issues.append("Plano não inclui análise qualitativa solicitada")
+    # Validação flexível baseada no contexto
+    if needs_quali and needs_quanti:
+        # Query mista - deve ter ambos
+        if not has_quali:
+            issues.append("Query mista requer análise qualitativa")
+            score -= 0.3
+        if not has_quanti:
+            issues.append("Query mista requer análise quantitativa")
+            score -= 0.3
+    elif needs_quali and not has_quali and has_quanti:
+        issues.append("Query qualitativa não deve ter apenas análise quantitativa")
         score -= 0.4
-    
-    if needs_quanti and not has_quanti:
-        issues.append("Plano não inclui análise quantitativa solicitada")
+    elif needs_quanti and not has_quanti and has_quali:
+        issues.append("Query quantitativa não deve ter apenas análise qualitativa")
         score -= 0.4
     
     logger.debug(f"Completeness check: score={score}, needs_quali={needs_quali}, has_quali={has_quali}, needs_quanti={needs_quanti}, has_quanti={has_quanti}")

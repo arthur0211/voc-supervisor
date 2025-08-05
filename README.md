@@ -10,9 +10,10 @@ Um sistema de múltiplos agentes baseado no Google ADK que automatiza a coleta, 
 
 ## 🚀 Características Principais
 
-- **🎭 Orquestração Inteligente**: Root Agent (Supervisor) que coordena múltiplos sub-agentes especializados
+- **🧠 Execução Condicional Inteligente**: Analisa a demanda e executa apenas os agentes necessários
+- **🎭 Orquestração Inteligente**: Root Agent (Supervisor) que coordena múltiplos sub-agentes especializados  
 - **✅ Governança Rigorosa**: Validação automática de planos antes da execução (4 critérios de qualidade)
-- **⚡ Execução Paralela**: Análises qualitativa e quantitativa executadas simultaneamente
+- **⚡ Execução Otimizada**: Execução paralela quando necessário, individual quando adequado
 - **📊 Relatórios Automatizados**: Geração de relatórios em Markdown e PDF
 - **🔄 Refinamento Adaptativo**: Sistema de feedback para melhoria contínua de planos
 - **🛡️ Segurança e Privacidade**: Anonimização automática de dados sensíveis
@@ -35,12 +36,16 @@ Um sistema de múltiplos agentes baseado no Google ADK que automatiza a coleta, 
 └───────┘    └───────┘    └───────┘    └─────────┘
 ```
 
-## 📋 Workflow de 6 Passos
+## 📋 Workflow Inteligente de 6 Passos
 
 1. **🔄 Planning**: Geração de plano de ação detalhado
 2. **✅ Validation**: Validação rigorosa baseada em 4 critérios
-3. **⚡ Parallel Analysis**: Execução simultânea de análises quali/quanti
-4. **📝 Report Generation**: Consolidação de resultados
+3. **🧠 Conditional Analysis**: Execução inteligente baseada na demanda:
+   - **Quantitativo Only**: Para queries sobre números, KPIs, métricas
+   - **Qualitativo Only**: Para análise de sentimento, temas, percepções
+   - **Ambos Paralelo**: Para análises completas que requerem quali + quanti
+   - **Planning Only**: Para queries teóricas de planejamento
+4. **📝 Report Generation**: Consolidação de resultados (quando aplicável)
 5. **📤 Delivery**: Apresentação em Markdown + oferta de PDF
 6. **❓ Q&A Mode**: Suporte a perguntas de acompanhamento
 
@@ -92,20 +97,42 @@ from agent import root_agent
 # result = await agent.run(user_query="Analise a satisfação dos clientes premium")
 ```
 
+## 🧠 Execução Condicional Inteligente
+
+O sistema analisa automaticamente a demanda do usuário e executa apenas os agentes necessários:
+
+### Exemplos de Queries e Execução
+
+| Query | Modo de Execução | Agentes Executados |
+|-------|------------------|-------------------|
+| "Quantos casos sobre depósito BRL tivemos?" | **Quantitativo Only** | Quanti Agent |
+| "Qual o sentimento sobre o app?" | **Qualitativo Only** | Quali Agent |
+| "Analise satisfação dos clientes premium" | **Ambos Paralelo** | Quali + Quanti |
+| "Como fazer uma análise de churn?" | **Planning Only** | Apenas Planner |
+
+### Benefícios da Execução Condicional
+
+- **⚡ Performance**: Não executa análises desnecessárias
+- **💰 Economia**: Reduz custos de processamento e APIs
+- **🎯 Precisão**: Foca no que realmente foi solicitado
+- **⏱️ Tempo**: Respostas mais rápidas para queries específicas
+
 ## 📁 Estrutura do Projeto
 
 ```
 voc-supervisor/
-├── agent.py              # Root Agent principal
-├── config.py             # Configurações centralizadas
-├── prompt.py             # Prompts e instruções
-├── tools/                # Ferramentas especializadas
-│   ├── planner_tools.py   # Planejamento e validação
-│   ├── analysis_tools.py  # Análises paralelas
-│   ├── report_tools.py    # Geração de relatórios
-│   └── state_utils.py     # Gerenciamento de estado
-├── test_structure.py     # Testes de validação
-└── README.md             # Este arquivo
+├── agent.py                      # Root Agent principal
+├── config.py                     # Configurações centralizadas
+├── prompt.py                     # Prompts e instruções
+├── tools/                        # Ferramentas especializadas
+│   ├── planner_tools.py           # Planejamento e validação
+│   ├── analysis_tools.py          # Análises paralelas
+│   ├── workflow_manager.py        # Execução condicional inteligente
+│   ├── report_tools.py            # Geração de relatórios
+│   └── state_utils.py             # Gerenciamento de estado
+├── test_structure.py             # Testes de validação
+├── test_conditional_workflow.py  # Testes do workflow condicional
+└── README.md                     # Este arquivo
 ```
 
 ## 🔧 Configuração Avançada
@@ -137,10 +164,16 @@ MESSAGES = {
 Execute a suíte completa de testes:
 
 ```bash
+# Testes de estrutura básica
 python test_structure.py
+
+# Testes do workflow condicional inteligente
+python test_conditional_workflow.py
 ```
 
 **Resultados esperados:**
+
+### test_structure.py
 ```
 ✅ Config importado com sucesso
 ✅ Prompt importado com sucesso  
@@ -148,6 +181,16 @@ python test_structure.py
 ✅ Agent principal importado com sucesso
 ✅ Configuração validada com sucesso
 ✅ Agent setup validado com sucesso
+```
+
+### test_conditional_workflow.py
+```
+=== TESTE DE DETECÇÃO DE MODO DE EXECUÇÃO ===
+Teste 1: PASSOU (Quantitative Only)
+Teste 2: PASSOU (Qualitative Only)
+Teste 3: PASSOU (Both Parallel)
+Teste 4: PASSOU (Planning Only)
+=== RESULTADO GERAL: TODOS PASSARAM ===
 ```
 
 ## 📊 Métricas de Qualidade

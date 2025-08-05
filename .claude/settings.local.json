@@ -9,7 +9,11 @@
       "Bash(rmdir:*)",
       "Bash(rm:*)",
       "Bash(git init:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git remote add:*)",
+      "Bash(git branch:*)",
+      "Bash(git push:*)",
+      "Bash(\"C:\\Users\\arthu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" test_conditional_workflow.py)"
     ],
     "deny": []
   }
